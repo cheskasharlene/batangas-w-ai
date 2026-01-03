@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About | Batangas</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            height: 100%;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            background-color: #ffffff;
+        }
+
+        body::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+
+        body {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .navbar {
+            background-color: #ffffff !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            z-index: 10;
+        }
+
+        .navbar-brand {
+            font-weight: 600;
+            color: #222 !important;
+        }
+
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            color: #444 !important;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #e63946 !important;
+        }
+
+        .about-section {
+            position: relative;
+            width: 100%;
+            padding: 120px 20px 80px;
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: auto;
+            background: none;
+            padding: 0 20px;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        .about-section h1 {
+            text-align: center;
+            font-weight: 700;
+            margin-bottom: 25px;
+            font-size: 2.2rem;
+            color: #222;
+        }
+
+        .about-section p {
+            text-align: justify;
+            line-height: 1.75;
+            font-size: 1.05rem;
+            margin-bottom: 18px;
+            text-indent: 2em;
+            color: #333;
+        }
+
+        @media (max-width: 992px) {
+            .about-content {
+                padding: 40px;
+            }
+
+            .about-section h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .about-section {
+                padding: 100px 15px 60px;
+            }
+
+            .about-content {
+                padding: 25px 18px;
+                border-radius: 12px;
+            }
+
+            .about-section h1 {
+                font-size: 1.6rem;
+                margin-bottom: 18px;
+            }
+
+            .about-section p {
+                font-size: 0.95rem;
+                line-height: 1.6;
+                text-indent: 1.2em;
+            }
+
+            .navbar-brand {
+                font-size: 1rem;
+            }
+
+            .chat-fab-container {
+                bottom: 16px;
+                right: 16px;
+            }
+
+            .chat-fab-label {
+                display: none;
+            }
+        }
+
+        footer {
+            text-align: center;
+            color: #bfbfbf;
+            padding: 20px 0;
+            font-size: 0.9rem;
+            margin-top: 60px;
+        }
+
+        .chat-fab-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            z-index: 1100;
+        }
+
+        .chat-fab {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            border: none;
+            background-color: #A30000;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 25px rgba(163, 0, 0, 0.45), 0 0 12px rgba(163, 0, 0, 0.5);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .chat-fab:hover,
+        .chat-fab:focus-visible {
+            transform: scale(1.08);
+            box-shadow: 0 18px 35px rgba(163, 0, 0, 0.55), 0 0 18px rgba(163, 0, 0, 0.6);
+            outline: none;
+        }
+
+        .chat-fab-label {
+            background: #ffffff;
+            color: #A30000;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Chat Window Styles */
+        .chat-window {
+            position: fixed;
+            bottom: 100px;
+            right: 24px;
+            width: 400px;
+            height: 600px;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            display: none;
+            flex-direction: column;
+            z-index: 1200;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .chat-window.active {
+            display: flex;
+        }
+
+        .chat-header {
+            background-color: #A30000;
+            color: #ffffff;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-radius: 16px 16px 0 0;
+        }
+
+        .chat-header h3 {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+            flex: 1;
+            text-align: center;
+        }
+
+        .chat-header-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .chat-header-btn {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: background-color 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-header-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .chat-body {
+            flex: 1;
+            background-color: #F5F5F0;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .chat-body::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-body::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        .chat-body::-webkit-scrollbar-thumb {
+            background: #A30000;
+            border-radius: 3px;
+        }
+
+        .chat-message {
+            max-width: 75%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            word-wrap: break-word;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .chat-message.user {
+            background-color: #E0E0E0;
+            color: #333;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-message.bot {
+            background-color: #A30000;
+            color: #ffffff;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-placeholder {
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            padding: 20px;
+            margin: auto;
+        }
+
+        .typing-indicator {
+            display: none;
+            align-self: flex-start;
+            background-color: #E8E8E3;
+            color: #666;
+            padding: 12px 16px;
+            border-radius: 18px;
+            border-bottom-left-radius: 4px;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        .typing-indicator.active {
+            display: block;
+        }
+
+        .chat-input-container {
+            padding: 16px;
+            background-color: #ffffff;
+            border-top: 1px solid #E0E0E0;
+            display: flex;
+            gap: 8px;
+        }
+
+        .chat-input {
+            flex: 1;
+            width: 80%;
+            padding: 12px 16px;
+            border: 1px solid #E0E0E0;
+            border-radius: 24px;
+            font-size: 0.95rem;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .chat-input:focus {
+            border-color: #A30000;
+        }
+
+        .chat-send-btn {
+            width: 20%;
+            padding: 12px;
+            background-color: #A30000;
+            color: #ffffff;
+            border: none;
+            border-radius: 24px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+        .chat-send-btn:hover {
+            background-color: #8B0000;
+        }
+
+        .chat-send-btn:active {
+            transform: scale(0.98);
+        }
+
+        @media (max-width: 576px) {
+            .chat-window {
+                width: calc(100vw - 32px);
+                height: calc(100vh - 100px);
+                bottom: 100px;
+                right: 16px;
+                left: 16px;
+                border-radius: 16px 16px 0 0;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container-fluid px-4 px-md-5">
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/logo.png" alt="logo" width="30" height="24" class="d-inline-block align-text-top">
+                Batangas
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto pe-4">
+                    <li class="nav-item me-4"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item me-4"><a class="nav-link" href="destinations.html">Destinations</a></li>
+                    <li class="nav-item me-4"><a class="nav-link" href="church.html">Church</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="about-section">
+        <div class="about-content">
+            <h1>About</h1>
+            <p>Batangas Province, located in the Calabarzon region of the Philippines, is one of the country’s most
+                popular
+                travel destinations known for its blend of natural beauty, history, and culture. Just a few hours away
+                from Metro
+                Manila, Batangas offers travelers pristine beaches, scenic mountains, serene lakes, and vibrant dive
+                spots. From
+                the white sands of Laiya and the clear waters of Anilao to the panoramic views atop Mt. Maculot, the
+                province
+                continues to attract both local and international visitors seeking adventure, relaxation, and spiritual
+                experiences.</p>
+
+            <p>Beyond its natural wonders, Batangas is also rich in heritage and faith, reflected in its many
+                centuries-old
+                churches that stand as symbols of devotion and resilience. Among the most visited are the Minor Basilica
+                of
+                Saint Martin of Tours (Taal Basilica)—the largest Catholic church in Asia, the National Shrine of Saint
+                Padre Pio
+                in Sto. Tomas—famous for its healing masses and peaceful atmosphere, and the Our Lady of Caysasay
+                Shrine, one of
+                the oldest Marian pilgrimage sites in the country. These sacred landmarks not only serve as places of
+                worship but
+                also as cultural treasures that showcase Batangas’ deep-rooted spirituality and history.</p>
+
+            <p>With its combination of stunning landscapes, rich cultural heritage, and strong religious devotion,
+                Batangas has
+                rightfully earned its place as a top destination in Southern Luzon. Whether you’re looking to explore
+                its beaches
+                and mountains, experience its vibrant festivals, or visit its remarkable churches, Batangas offers a
+                journey
+                filled with beauty, faith, and discovery.</p>
+        </div>
+    </section>
+
+    <footer>© 2025 Batangas Destinations</footer>
+
+    <div class="chat-fab-container">
+        <button class="chat-fab" type="button" aria-label="Ask Batangas AI" id="chatFab">
+            AI
+        </button>
+        <span class="chat-fab-label">Ask Batangas AI</span>
+    </div>
+
+    <!-- Chat Window -->
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <h3>Batangas AI Assistant</h3>
+            <div class="chat-header-actions">
+                <button class="chat-header-btn" id="clearChatBtn" aria-label="Clear Chat" title="Clear Chat">🔄</button>
+                <button class="chat-header-btn" id="closeChatBtn" aria-label="Close Chat" title="Close">×</button>
+            </div>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <div class="chat-placeholder">
+                Hello! Ask anything about Batangas tourism, history, culture, or travel.
+            </div>
+            <div class="typing-indicator" id="typingIndicator">••• Batangas AI is responding…</div>
+        </div>
+        <div class="chat-input-container">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Type your message..." />
+            <button class="chat-send-btn" id="chatSendBtn">Send</button>
+        </div>
+    </div>
+
+    <script>
+        // Batangas Knowledge Base
+        const batangasKnowledge = {
+            general: {
+                location: "Batangas Province is located in the Calabarzon region of the Philippines, just a few hours away from Metro Manila.",
+                overview: "Batangas is one of the country's most popular travel destinations known for its blend of natural beauty, history, and culture. It offers travelers pristine beaches, scenic mountains, serene lakes, and vibrant dive spots.",
+                culture: "Batangas is known for its rich culture, beautiful beaches, strong local traditions, kapeng barako (local coffee), and the warm, hardworking Batangueño people.",
+                heritage: "Batangas is rich in heritage and faith, reflected in its many centuries-old churches that stand as symbols of devotion and resilience."
+            },
+            destinations: {
+                "laiya beach": {
+                    name: "Laiya Beach",
+                    location: "San Juan, Batangas",
+                    description: "Laiya Beach is one of the province's most popular beach destinations, known for its long stretch of white sand, clear blue waters, and relaxing tropical vibe. It's a favorite weekend getaway for locals and tourists alike."
+                },
+                "mt maculot": {
+                    name: "Mt. Maculot",
+                    location: "Cuenca, Batangas",
+                    description: "Mt. Maculot is a well-known hiking destination, especially popular among beginner and seasoned hikers alike. It's famous for the 'Rockies,' a cliffside viewpoint that offers a breathtaking panoramic view of Taal Lake and Volcano."
+                },
+                "verde island": {
+                    name: "Verde Island",
+                    location: "Batangas City",
+                    description: "Verde Island is known as the 'Center of Marine Biodiversity' in the world. It's famous for its crystal-clear waters, colorful coral reefs, and abundant marine life, making it a top destination for diving and snorkeling."
+                },
+                "taal volcano": {
+                    name: "Taal Volcano",
+                    location: "Talisay, Batangas",
+                    description: "Taal Volcano is one of the smallest active volcanoes in the world, known for its stunning view and unique location within Taal Lake."
+                }
+            },
+            churches: {
+                "taal basilica": {
+                    name: "Minor Basilica of Saint Martin of Tours",
+                    location: "Taal",
+                    description: "Also known as the Taal Basilica, this is the largest Catholic church in the Philippines and in Asia. This historic Baroque landmark overlooks Taal Lake and stands as a symbol of faith and heritage for Batangueños."
+                },
+                "padre pio": {
+                    name: "National Shrine of Saint Padre Pio",
+                    location: "Sto. Tomas, Batangas",
+                    description: "This is a major pilgrimage site known for its open-air design and peaceful atmosphere, where devotees seek healing and blessings."
+                },
+                "caysasay": {
+                    name: "Our Lady of Caysasay Shrine",
+                    location: "Taal",
+                    description: "This shrine is dedicated to the miraculous image of the Blessed Virgin Mary, believed to have appeared in the 1600s. It remains one of the most revered Marian pilgrimage sites in the Philippines."
+                },
+                "immaculate conception": {
+                    name: "Basilica of the Immaculate Conception",
+                    location: "Batangas City",
+                    description: "One of the oldest churches in the province, this basilica serves as the seat of the Archdiocese of Lipa and stands as a center of devotion and heritage."
+                },
+                "san sebastian": {
+                    name: "San Sebastian Cathedral",
+                    location: "Lipa City",
+                    description: "This grand cathedral serves as the seat of the Diocese of Lipa and is dedicated to Saint Sebastian. Its architecture and solemn ambiance make it a beloved site of worship."
+                },
+                "montemaria": {
+                    name: "Montemaria Shrine",
+                    location: "Batangas City",
+                    description: "The Montemaria Shrine is home to the towering Mother of All Asia statue overlooking Batangas Bay, offering a breathtaking view and a peaceful place for prayer and reflection."
+                }
+            }
+        };
+
+        // Question matching and response generation
+        function findAnswer(question) {
+            const q = question.toLowerCase().trim();
+            
+            // Greetings
+            if (q.match(/\b(hi|hello|hey|greetings|good morning|good afternoon|good evening)\b/)) {
+                return "Hello! I'm your Batangas AI guide. I can help you learn about Batangas Province - its destinations, churches, culture, history, and more. What would you like to know?";
+            }
+            
+            // Destinations - Check specific destinations FIRST before general questions
+            // General destinations/tourist spots questions (MUST come before all other patterns)
+            if (q.match(/\b(tourist destinations?|destinations?.*batangas|destinations?.*in batangas|what.*tourist|what.*destination|which.*destination|places to visit|tourist spots?|attractions?|where to go)\b/)) {
+                return "Batangas has many amazing destinations! Here are some popular ones:\n\n" +
+                       "🏖️ Laiya Beach (San Juan) - White sand beaches perfect for relaxation\n" +
+                       "⛰️ Mt. Maculot (Cuenca) - Hiking with panoramic views of Taal Lake\n" +
+                       "🐠 Verde Island (Batangas City) - World's center of marine biodiversity for diving\n" +
+                       "🌋 Taal Volcano (Talisay) - One of the world's smallest active volcanoes\n\n" +
+                       "Would you like to know more about any specific destination?";
+            }
+            
+            // Beach questions (must come before general "what...batangas" pattern)
+            if (q.match(/\b(beaches?.*batangas|beaches?.*in batangas|beaches?.*located|beach.*batangas|beach.*in batangas|what.*beach|which.*beach|best.*beach)\b/)) {
+                return "Batangas is famous for its beautiful beaches! Here are some popular ones:\n\n" +
+                       "🏖️ Laiya Beach (San Juan) - One of the province's most popular beach destinations, known for its long stretch of white sand, clear blue waters, and relaxing tropical vibe. It's a favorite weekend getaway for locals and tourists alike.\n\n" +
+                       "Would you like to know more about Laiya Beach or other destinations in Batangas?";
+            }
+            
+            // Volcano questions (must come before general "what...batangas" pattern)
+            if (q.match(/\b(taal volcano|famous volcano|volcano.*batangas|volcano.*in batangas|active volcano|volcano located|what.*volcano|which volcano)\b/)) {
+                const dest = batangasKnowledge.destinations["taal volcano"];
+                return `${dest.name} (${dest.location}): ${dest.description}`;
+            }
+            
+            if (q.match(/\b(laiya|white sand)\b/)) {
+                const dest = batangasKnowledge.destinations["laiya beach"];
+                return `${dest.name} (${dest.location}): ${dest.description}`;
+            }
+            
+            if (q.match(/\b(mt\.?\s*maculot|maculot|rockies|hiking|hike)\b/)) {
+                const dest = batangasKnowledge.destinations["mt maculot"];
+                return `${dest.name} (${dest.location}): ${dest.description}`;
+            }
+            
+            if (q.match(/\b(verde island|diving|snorkeling|marine|biodiversity)\b/)) {
+                const dest = batangasKnowledge.destinations["verde island"];
+                return `${dest.name} (${dest.location}): ${dest.description}`;
+            }
+            
+            // General questions about Batangas (after specific destination checks)
+            if (q.match(/\b(where|location|located|region)\b.*batangas/)) {
+                return batangasKnowledge.general.location + " " + batangasKnowledge.general.overview;
+            }
+            
+            if (q.match(/\b(culture|tradition|people|batangueño)\b/)) {
+                return batangasKnowledge.general.culture;
+            }
+            
+            // Churches and Religious Sites (must come before general "what...batangas" pattern)
+            // General religious sites/churches questions
+            if (q.match(/\b(religious sites?|religious.*batangas|religious.*in batangas|what.*religious|which.*religious|churches?.*batangas|churches?.*in batangas|what.*church|which.*church|basilica|cathedral|shrine|faith|pilgrimage)\b/)) {
+                return "Batangas is home to many historic and beautiful churches:\n\n" +
+                       "⛪ Taal Basilica - Largest Catholic church in Asia\n" +
+                       "⛪ National Shrine of Saint Padre Pio - Healing masses in Sto. Tomas\n" +
+                       "⛪ Our Lady of Caysasay Shrine - One of the oldest Marian sites\n" +
+                       "⛪ Basilica of the Immaculate Conception - Seat of Archdiocese of Lipa\n" +
+                       "⛪ San Sebastian Cathedral - Grand cathedral in Lipa City\n" +
+                       "⛪ Montemaria Shrine - Home to Mother of All Asia statue\n\n" +
+                       "Would you like details about any specific church?";
+            }
+            
+            if (q.match(/\b(taal basilica|basilica.*taal|largest church|saint martin)\b/)) {
+                const church = batangasKnowledge.churches["taal basilica"];
+                return `${church.name} (${church.location}): ${church.description}`;
+            }
+            
+            if (q.match(/\b(padre pio|sto\.?\s*tomas|healing)\b/)) {
+                const church = batangasKnowledge.churches["padre pio"];
+                return `${church.name} (${church.location}): ${church.description}`;
+            }
+            
+            if (q.match(/\b(caysasay|our lady|miraculous|marian)\b/)) {
+                const church = batangasKnowledge.churches["caysasay"];
+                return `${church.name} (${church.location}): ${church.description}`;
+            }
+            
+            if (q.match(/\b(immaculate conception|batangas city basilica)\b/)) {
+                const church = batangasKnowledge.churches["immaculate conception"];
+                return `${church.name} (${church.location}): ${church.description}`;
+            }
+            
+            if (q.match(/\b(san sebastian|lipa cathedral|diocese of lipa)\b/)) {
+                const church = batangasKnowledge.churches["san sebastian"];
+                return `${church.name} (${church.location}): ${church.description}`;
+            }
+            
+            if (q.match(/\b(montemaria|mother of all asia|statue)\b/)) {
+                const church = batangasKnowledge.churches["montemaria"];
+                return `${church.name} (${church.location}): ${church.description}`;
+            }
+            
+            // General "what...batangas" - but exclude if it contains specific keywords
+            if (q.match(/\b(what|tell me|about|overview|information)\b.*batangas/) && 
+                !q.match(/\b(volcano|beach|beaches|church|churches|destination|destinations|place|places|attraction|attractions|spot|spots|tourist|religious|site|sites)\b/)) {
+                return batangasKnowledge.general.overview + " " + batangasKnowledge.general.culture;
+            }
+            
+            // Help/What can you do
+            if (q.match(/\b(help|what can you|what do you|capabilities|assist)\b/)) {
+                return "I'm your expert guide to Batangas Province! I can help you with:\n\n" +
+                       "📍 Tourist destinations (beaches, mountains, islands)\n" +
+                       "⛪ Historic churches and pilgrimage sites\n" +
+                       "🏛️ Culture, traditions, and heritage\n" +
+                       "🗺️ Location and travel information\n" +
+                       "📚 General information about Batangas\n\n" +
+                       "Just ask me anything about Batangas!";
+            }
+            
+            // Default response
+            return "I understand you're asking about Batangas. Could you be more specific? I can help you with:\n\n" +
+                   "• Tourist destinations (Laiya Beach, Mt. Maculot, Verde Island, Taal Volcano)\n" +
+                   "• Historic churches and religious sites\n" +
+                   "• Culture, traditions, and local information\n" +
+                   "• General facts about Batangas Province\n\n" +
+                   "What would you like to know?";
+        }
+
+        // Chat functionality
+        const chatFab = document.getElementById('chatFab');
+        const chatWindow = document.getElementById('chatWindow');
+        const closeChatBtn = document.getElementById('closeChatBtn');
+        const clearChatBtn = document.getElementById('clearChatBtn');
+        const chatBody = document.getElementById('chatBody');
+        const chatInput = document.getElementById('chatInput');
+        const chatSendBtn = document.getElementById('chatSendBtn');
+        const typingIndicator = document.getElementById('typingIndicator');
+        const placeholder = chatBody.querySelector('.chat-placeholder');
+
+        // Open chat window
+        chatFab.addEventListener('click', () => {
+            chatWindow.classList.add('active');
+            chatInput.focus();
+        });
+
+        // Close chat window
+        closeChatBtn.addEventListener('click', () => {
+            chatWindow.classList.remove('active');
+        });
+
+        // Clear chat
+        clearChatBtn.addEventListener('click', () => {
+            const messages = chatBody.querySelectorAll('.chat-message');
+            messages.forEach(msg => msg.remove());
+            placeholder.style.display = 'block';
+            typingIndicator.classList.remove('active');
+        });
+
+        // Send message function
+        function sendMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            // Hide placeholder
+            if (placeholder) placeholder.style.display = 'none';
+
+            // Add user message
+            const userMessage = document.createElement('div');
+            userMessage.className = 'chat-message user';
+            userMessage.textContent = message;
+            chatBody.appendChild(userMessage);
+            chatInput.value = '';
+            chatBody.scrollTop = chatBody.scrollHeight;
+
+            // Show typing indicator
+            typingIndicator.classList.add('active');
+            chatBody.scrollTop = chatBody.scrollHeight;
+
+            // Generate intelligent response
+            setTimeout(() => {
+                typingIndicator.classList.remove('active');
+                const botMessage = document.createElement('div');
+                botMessage.className = 'chat-message bot';
+                const response = findAnswer(message);
+                botMessage.textContent = response;
+                chatBody.appendChild(botMessage);
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }, 800 + Math.random() * 700); // Random delay between 800-1500ms for more natural feel
+        }
+
+        // Send on button click
+        chatSendBtn.addEventListener('click', sendMessage);
+
+        // Send on Enter key
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+
+</body>
+
+</html>
